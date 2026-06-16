@@ -1,0 +1,1608 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Sanghar Premium Restaurant</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --yellow:#FFB800;--orange:#E8450A;--navy:#1A1A2E;--navy2:#16213E;
+  --bg:#F5E6D0;--bg2:#EDD9B8;--text:#1A1A2E;--text2:#5a4a3a;
+}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font-family:'Inter',sans-serif;overflow-x:hidden}
+
+/* NAV */
+nav{position:sticky;top:0;z-index:200;padding:14px 24px;display:flex;justify-content:space-between;align-items:center;background:#fff;border-bottom:3px solid var(--yellow);box-shadow:0 2px 12px rgba(0,0,0,0.08)}
+.nav-logo{font-family:'Playfair Display',serif;font-size:20px;font-weight:900;color:var(--orange);letter-spacing:2px;cursor:pointer}
+.nav-links{display:flex;gap:16px;flex-wrap:wrap;align-items:center}
+.nav-links a{color:var(--text2);text-decoration:none;font-size:12px;letter-spacing:0.5px;transition:color 0.2s;cursor:pointer;font-weight:500}
+.nav-links a:hover,.nav-links a.active{color:var(--orange)}
+.nav-btn{background:var(--orange);color:#fff;padding:8px 18px;font-size:12px;letter-spacing:1px;text-transform:uppercase;border:none;cursor:pointer;font-weight:600;border-radius:4px}
+.shop-icon-btn{background:var(--yellow);border:none;font-size:20px;width:38px;height:38px;border-radius:50%;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:all 0.2s;flex-shrink:0}
+.shop-icon-btn:hover{background:var(--orange);transform:scale(1.1)}
+.ham{display:none;flex-direction:column;gap:5px;cursor:pointer;background:none;border:none;padding:4px}
+.ham span{display:block;width:22px;height:2px;background:var(--navy)}
+.mob-nav{display:none;flex-direction:column;background:#fff;border-bottom:2px solid var(--yellow)}
+.mob-nav a{color:var(--text);text-decoration:none;font-size:15px;padding:14px 24px;border-bottom:1px solid rgba(0,0,0,0.06);cursor:pointer;display:block;font-weight:500}
+.mob-nav.open{display:flex}
+
+/* LOADER */
+#loader{position:fixed;inset:0;background:var(--yellow);z-index:9999;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px}
+.lflame{font-size:52px;animation:flicker 0.7s infinite alternate}
+@keyframes flicker{0%{transform:scale(1) rotate(-2deg)}100%{transform:scale(1.1) rotate(2deg)}}
+.ltitle{font-family:'Playfair Display',serif;font-size:32px;font-weight:900;color:var(--navy);letter-spacing:5px}
+.lsub{font-size:11px;letter-spacing:7px;color:var(--navy2);text-transform:uppercase}
+.lbar{width:180px;height:3px;background:rgba(0,0,0,0.15);border-radius:2px;overflow:hidden}
+.lfill{height:100%;background:var(--orange);width:0;animation:bfill 2.5s ease forwards}
+@keyframes bfill{to{width:100%}}
+
+/* PAGES */
+.page{display:none}.page.active{display:block}
+
+/* HERO */
+.hero{min-height:92vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:60px 24px;background:var(--yellow);position:relative;overflow:hidden}
+.hpat{position:absolute;inset:0;opacity:0.05;background-image:repeating-linear-gradient(45deg,var(--orange) 0,var(--orange) 1px,transparent 0,transparent 50%);background-size:20px 20px}
+.htag{font-size:11px;letter-spacing:6px;color:var(--orange);text-transform:uppercase;margin-bottom:16px;font-weight:600;position:relative}
+.htitle{font-family:'Playfair Display',serif;font-weight:900;line-height:1.05;position:relative}
+.l1{font-size:clamp(22px,4vw,40px);color:var(--navy);display:block}
+.l2{font-size:clamp(40px,8vw,78px);color:var(--navy);display:block;letter-spacing:3px}
+.l3{font-size:clamp(12px,2vw,18px);color:var(--navy2);display:block;font-weight:500;letter-spacing:5px;margin-top:6px}
+.hdiv{width:70px;height:3px;background:var(--orange);margin:22px auto;position:relative}
+.hdesc{font-size:14px;color:var(--navy2);line-height:1.9;max-width:380px;font-weight:500;position:relative}
+.hcta{margin-top:30px;display:flex;gap:12px;flex-wrap:wrap;justify-content:center;position:relative}
+@keyframes floatImg{0%,100%{transform:translateY(0)}50%{transform:translateY(-12px)}}
+.scroll-hint{position:absolute;bottom:28px;left:50%;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:6px}
+.scroll-hint span{font-size:10px;letter-spacing:3px;color:var(--navy2);font-weight:500}
+.sline{width:1px;height:36px;background:linear-gradient(to bottom,var(--orange),transparent);animation:spulse 2s ease infinite}
+@keyframes spulse{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
+
+/* BUTTONS */
+.btn-g{background:var(--orange);color:#fff;padding:12px 28px;border:none;font-size:13px;letter-spacing:1px;text-transform:uppercase;cursor:pointer;font-weight:600;border-radius:4px;transition:all 0.2s}
+.btn-g:hover{background:#c93a08;transform:translateY(-2px)}
+.btn-o{background:transparent;color:var(--navy);padding:12px 28px;border:2px solid var(--navy);font-size:13px;letter-spacing:1px;text-transform:uppercase;cursor:pointer;border-radius:4px;font-weight:600;transition:all 0.2s}
+.btn-o:hover{background:var(--navy);color:#fff}
+
+/* SECTIONS */
+.sec{padding:64px 24px}
+.sec-lbl{font-size:10px;letter-spacing:6px;color:var(--orange);text-transform:uppercase;text-align:center;margin-bottom:10px;font-weight:600}
+.sec-title{font-family:'Playfair Display',serif;font-size:clamp(26px,5vw,42px);text-align:center;color:var(--navy)}
+.yline{width:60px;height:3px;background:var(--yellow);margin:16px auto 36px}
+
+/* ABOUT */
+.stats-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;max-width:500px;margin:30px auto 0}
+.stat{text-align:center;padding:20px 8px;border:2px solid var(--yellow);border-radius:8px;background:#fff}
+.stat-n{font-family:'Playfair Display',serif;font-size:30px;color:var(--orange);font-weight:900}
+.stat-l{font-size:10px;letter-spacing:2px;color:var(--text2);margin-top:4px;text-transform:uppercase;font-weight:600}
+
+/* EXPERIENCE */
+.exp-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:14px;max-width:780px;margin:0 auto}
+.exp-card{padding:24px 16px;border:2px solid var(--yellow);text-align:center;border-radius:8px;background:#fff;transition:all 0.25s}
+.exp-card:hover{border-color:var(--orange);transform:translateY(-3px)}
+.exp-ico{font-size:32px;margin-bottom:10px}
+.exp-t{font-family:'Playfair Display',serif;font-size:16px;color:var(--navy);margin-bottom:6px}
+.exp-d{font-size:12px;color:var(--text2);line-height:1.8}
+
+/* CONTACT CARDS */
+.contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;max-width:460px;margin:0 auto}
+.ccard{background:#fff;border:2px solid var(--yellow);padding:26px 18px;text-align:center;border-radius:10px}
+.ccard-ico{font-size:30px;margin-bottom:10px}
+.ccard-t{font-family:'Playfair Display',serif;font-size:15px;color:var(--navy);margin-bottom:6px;font-weight:700}
+.ccard-d{font-size:13px;color:var(--text2);line-height:1.8}
+
+/* FOOTER */
+footer{background:var(--navy);border-top:4px solid var(--yellow);padding:40px 24px;text-align:center}
+.ft-logo{font-family:'Playfair Display',serif;font-size:22px;color:var(--yellow);letter-spacing:4px;margin-bottom:12px}
+.ft-info{font-size:13px;color:rgba(255,255,255,0.65);line-height:2.2;letter-spacing:1px}
+.ft-copy{font-size:11px;color:rgba(255,255,255,0.25);letter-spacing:2px;margin-top:14px}
+
+/* MENU PAGE */
+.menu-hero{background:var(--yellow);padding:64px 24px 40px;text-align:center;border-bottom:4px solid var(--orange)}
+.menu-hero h1{font-family:'Playfair Display',serif;font-size:clamp(32px,7vw,58px);color:var(--navy);font-weight:900;letter-spacing:4px;margin-bottom:8px}
+.menu-hero p{font-size:13px;color:var(--navy2);letter-spacing:2px;font-weight:500}
+.cat-bar{background:#fff;padding:0 12px;display:flex;overflow-x:auto;border-bottom:2px solid var(--yellow);scrollbar-width:none}
+.cat-bar::-webkit-scrollbar{display:none}
+.cat-btn{padding:15px 18px;background:none;border:none;color:var(--text2);font-size:13px;cursor:pointer;white-space:nowrap;border-bottom:3px solid transparent;transition:all 0.2s;font-family:'Inter',sans-serif;font-weight:500}
+.cat-btn.active{color:var(--orange);border-bottom-color:var(--orange);font-weight:700}
+.menu-body{padding:40px 24px;background:var(--bg)}
+.cat-section{margin-bottom:50px}
+.cat-heading{font-family:'Playfair Display',serif;font-size:22px;color:var(--navy);margin-bottom:4px;display:flex;align-items:center;gap:12px}
+.cat-heading::after{content:'';flex:1;height:2px;background:var(--yellow)}
+.cat-sub{font-size:11px;color:var(--text2);letter-spacing:3px;margin-bottom:20px;text-transform:uppercase;font-weight:600}
+.dish-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:16px}
+.dish-card{background:#fff;border:1px solid rgba(0,0,0,0.07);overflow:hidden;display:flex;flex-direction:column;border-radius:12px;box-shadow:0 2px 8px rgba(0,0,0,0.05);transition:all 0.3s}
+.dish-card:hover{border-color:var(--yellow);transform:translateY(-3px);box-shadow:0 10px 28px rgba(0,0,0,0.1)}
+.dish-img{width:100%;height:160px;display:flex;align-items:center;justify-content:center;font-size:62px;background:linear-gradient(135deg,#fff8e7,#ffedb8);position:relative;flex-shrink:0}
+.dish-badge{position:absolute;top:10px;left:10px;background:var(--orange);color:#fff;font-size:9px;letter-spacing:1px;padding:4px 8px;text-transform:uppercase;border-radius:3px;font-weight:700}
+.dish-badge.new-b{background:#1a7a1a}
+.dish-info{padding:16px;display:flex;flex-direction:column;flex:1}
+.dish-name{font-family:'Playfair Display',serif;font-size:17px;color:var(--navy);margin-bottom:5px}
+.dish-desc{font-size:12px;color:var(--text2);line-height:1.7;margin-bottom:12px;flex:1}
+.spice-row{display:flex;gap:3px;margin-bottom:10px}
+.sp{width:7px;height:7px;border-radius:50%;background:#ddd}
+.sp.h{background:var(--orange)}
+.sp.s{background:var(--yellow)}
+.dish-foot{display:flex;align-items:center;justify-content:space-between;margin-top:auto}
+.dish-price{font-family:'Playfair Display',serif;font-size:19px;color:var(--orange);font-weight:700}
+.dish-price small{font-family:'Inter',sans-serif;font-size:10px;color:var(--text2);font-weight:400;margin-left:2px}
+.buy-btn{background:var(--orange);border:none;color:#fff;padding:9px 16px;font-size:12px;letter-spacing:1px;cursor:pointer;text-transform:uppercase;font-family:'Inter',sans-serif;font-weight:700;border-radius:6px;transition:all 0.2s}
+.buy-btn:hover{background:#c93a08;transform:translateY(-1px)}
+
+/* TOAST */
+.toast{position:fixed;bottom:28px;right:20px;left:20px;max-width:400px;margin:0 auto;background:var(--navy);border-left:4px solid var(--yellow);color:#fff;padding:14px 20px;font-size:14px;font-weight:500;transform:translateY(100px);opacity:0;transition:all 0.35s cubic-bezier(0.4,0,0.2,1);z-index:8000;pointer-events:none;border-radius:10px;box-shadow:0 8px 28px rgba(0,0,0,0.2);letter-spacing:0.3px}
+.toast.show{transform:translateY(0);opacity:1}
+
+/* REVEAL */
+.reveal{opacity:0;transform:translateY(28px);transition:opacity 0.7s ease,transform 0.7s ease}
+.reveal.vis{opacity:1;transform:translateY(0)}
+
+/* ORDER MODAL */
+.modal-ov{position:fixed;inset:0;background:rgba(0,0,0,0.55);z-index:5000;display:none;align-items:center;justify-content:center;padding:16px}
+.modal-ov.open{display:flex}
+.mbox{background:#fff;width:100%;max-width:470px;border-radius:14px;overflow:hidden;box-shadow:0 20px 60px rgba(0,0,0,0.2);max-height:92vh;display:flex;flex-direction:column}
+.mhead{background:var(--yellow);padding:18px 22px;display:flex;justify-content:space-between;align-items:center;flex-shrink:0}
+.mhead h3{font-family:'Playfair Display',serif;font-size:19px;color:var(--navy);font-weight:900}
+.mclose{background:none;border:none;font-size:22px;cursor:pointer;color:var(--navy);font-weight:700;line-height:1;width:32px;height:32px;border-radius:50%;display:flex;align-items:center;justify-content:center;transition:background 0.2s}
+.mclose:hover{background:rgba(0,0,0,0.1)}
+.mbody{padding:20px 22px;overflow-y:auto;flex:1}
+.item-info{background:#fff8e7;border:2px solid var(--yellow);border-radius:8px;padding:12px 16px;margin-bottom:18px;display:flex;justify-content:space-between;align-items:center;gap:8px}
+.item-info-name{font-family:'Playfair Display',serif;font-size:15px;color:var(--navy);font-weight:700}
+.item-info-price{font-size:15px;color:var(--orange);font-weight:700;white-space:nowrap}
+.fg{margin-bottom:13px}
+.fg label{display:block;font-size:11px;font-weight:700;color:var(--navy);letter-spacing:1px;text-transform:uppercase;margin-bottom:5px}
+.fg label .opt{color:#999;font-weight:400;text-transform:none;letter-spacing:0;font-size:11px}
+.minp{width:100%;background:#f8f8f8;border:1.5px solid #e8e8e8;color:var(--navy);padding:11px 13px;font-size:14px;font-family:'Inter',sans-serif;outline:none;transition:border 0.2s;border-radius:6px}
+.minp:focus{border-color:var(--orange);background:#fff}
+.minp::placeholder{color:#bbb}
+.qty-row{display:flex;align-items:center;gap:10px}
+.qty-btn{width:34px;height:34px;background:var(--yellow);border:none;border-radius:50%;font-size:18px;font-weight:700;cursor:pointer;display:flex;align-items:center;justify-content:center;color:var(--navy);flex-shrink:0;transition:background 0.2s}
+.qty-btn:hover{background:var(--orange);color:#fff}
+.qinp{width:64px;text-align:center;font-size:16px;font-weight:700}
+.fdiv{font-size:11px;color:var(--text2);text-align:center;margin:4px 0 14px;letter-spacing:1px;text-transform:uppercase;font-weight:600;border-top:1px solid #f0f0f0;padding-top:14px}
+.mfoot{padding:14px 22px;border-top:1px solid #f0f0f0;flex-shrink:0}
+.sbtn{width:100%;background:var(--orange);color:#fff;border:none;padding:14px;font-size:14px;letter-spacing:1px;text-transform:uppercase;cursor:pointer;font-weight:700;border-radius:8px;font-family:'Inter',sans-serif;transition:all 0.2s}
+.sbtn:hover:not(:disabled){background:#c93a08}
+.sbtn:disabled{opacity:0.65;cursor:not-allowed}
+
+/* HOME MENU */
+.hm-cat-bar{display:flex;gap:8px;overflow-x:auto;padding-bottom:4px;margin-bottom:28px;scrollbar-width:none;justify-content:center;flex-wrap:wrap}
+.hm-cat-bar::-webkit-scrollbar{display:none}
+.hm-cat{padding:8px 18px;background:#fff;border:2px solid #e0e0e0;color:var(--text2);font-size:12px;cursor:pointer;border-radius:20px;font-family:'Inter',sans-serif;font-weight:600;transition:all 0.2s;white-space:nowrap}
+.hm-cat:hover{border-color:var(--orange);color:var(--orange)}
+.hm-cat.active{background:var(--orange);border-color:var(--orange);color:#fff}
+.hm-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(145px,1fr));gap:14px;max-width:820px;margin:0 auto}
+.hm-card{background:#fff;border-radius:14px;padding:16px 12px;text-align:center;border:1px solid rgba(0,0,0,0.07);box-shadow:0 2px 10px rgba(0,0,0,0.06);cursor:pointer;transition:all 0.3s}
+.hm-card:hover{transform:translateY(-6px) scale(1.03);box-shadow:0 14px 30px rgba(232,69,10,0.15);border-color:var(--yellow)}
+.hm-emoji{font-size:40px;margin-bottom:8px;display:block}
+.hm-name{font-family:'Playfair Display',serif;font-size:13px;color:var(--navy);font-weight:700;margin-bottom:4px;line-height:1.3}
+.hm-price{font-size:13px;color:var(--orange);font-weight:700}
+.hm-badge{display:inline-block;background:var(--orange);color:#fff;font-size:8px;letter-spacing:1px;padding:2px 7px;border-radius:10px;text-transform:uppercase;font-weight:700;margin-bottom:6px}
+.hm-badge.nb{background:#1a7a1a}
+.hm-buy{margin-top:10px;background:var(--orange);border:none;color:#fff;padding:7px 14px;font-size:11px;font-weight:700;border-radius:6px;cursor:pointer;font-family:'Inter',sans-serif;letter-spacing:1px;text-transform:uppercase;transition:all 0.2s;width:100%}
+.hm-buy:hover{background:#c93a08}
+
+/* DARK CONTACT CARDS */
+.ccard{background:rgba(255,255,255,0.07);border:1px solid rgba(255,255,255,0.15);padding:26px 18px;text-align:center;border-radius:10px;transition:all 0.25s}
+.ccard:hover{background:rgba(255,255,255,0.12);transform:translateY(-3px)}
+.ccard-ico{font-size:30px;margin-bottom:10px}
+.ccard-t{font-family:'Playfair Display',serif;font-size:15px;color:var(--yellow);margin-bottom:6px;font-weight:700}
+.ccard-d{font-size:13px;color:rgba(255,255,255,0.7);line-height:1.8}
+
+/* PAGE FADE IN */
+.page.active{animation:pageFade 0.35s ease both}
+@keyframes pageFade{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+
+/* NAV LINK UNDERLINE */
+.nav-links a{position:relative}
+.nav-links a::after{content:'';position:absolute;bottom:-2px;left:0;width:0;height:2px;background:var(--orange);transition:width 0.3s}
+.nav-links a:hover::after,.nav-links a.active::after{width:100%}
+
+/* EXP CARD ICON BOUNCE */
+.exp-card .exp-ico{display:block;transition:transform 0.3s}
+.exp-card:hover .exp-ico{transform:scale(1.25) rotate(-8deg)}
+
+/* STAT HOVER */
+.stat{transition:all 0.25s;cursor:default}
+.stat:hover{transform:translateY(-4px);box-shadow:0 8px 20px rgba(232,69,10,0.12)}
+.stat-n{transition:color 0.25s}
+.stat:hover .stat-n{color:var(--navy)}
+
+@media(max-width:480px){.hm-grid{grid-template-columns:repeat(2,1fr)}}
+
+/* HAMBURGER - always fix */
+.ham{display:none;flex-direction:column;gap:5px;cursor:pointer;background:none;border:none;padding:6px;z-index:300}
+.ham span{display:block;width:24px;height:2.5px;background:var(--navy);border-radius:2px;transition:all 0.35s}
+.ham.open span:nth-child(1){transform:translateY(7.5px) rotate(45deg)}
+.ham.open span:nth-child(2){opacity:0;transform:scaleX(0)}
+.ham.open span:nth-child(3){transform:translateY(-7.5px) rotate(-45deg)}
+
+/* SIDE DRAWER */
+.drawer-overlay{position:fixed;inset:0;background:rgba(0,0,0,0.5);z-index:400;opacity:0;pointer-events:none;transition:opacity 0.3s}
+.drawer-overlay.open{opacity:1;pointer-events:all}
+.drawer{position:fixed;top:0;right:0;bottom:0;width:75vw;max-width:300px;background:#fff;z-index:500;transform:translateX(100%);transition:transform 0.35s cubic-bezier(0.4,0,0.2,1);display:flex;flex-direction:column;box-shadow:-8px 0 32px rgba(0,0,0,0.15)}
+.drawer.open{transform:translateX(0)}
+.drawer-head{background:var(--yellow);padding:24px 20px 20px;display:flex;justify-content:space-between;align-items:center}
+.drawer-logo{font-family:'Playfair Display',serif;font-size:18px;font-weight:900;color:var(--navy);letter-spacing:2px}
+.drawer-close{background:none;border:none;font-size:22px;cursor:pointer;color:var(--navy);font-weight:700;line-height:1;width:32px;height:32px;display:flex;align-items:center;justify-content:center;border-radius:50%;transition:background 0.2s}
+.drawer-close:hover{background:rgba(0,0,0,0.1)}
+.drawer-links{flex:1;overflow-y:auto;padding:12px 0}
+.drawer-links a{display:flex;align-items:center;gap:14px;padding:15px 22px;color:var(--navy);text-decoration:none;font-size:15px;font-weight:600;font-family:'Inter',sans-serif;border-bottom:1px solid #f5f5f5;cursor:pointer;transition:all 0.2s}
+.drawer-links a:hover{background:var(--bg);color:var(--orange);padding-left:28px}
+.drawer-links a .dico{font-size:20px;width:28px;text-align:center}
+.drawer-footer{padding:20px 22px;border-top:2px solid var(--yellow);font-size:12px;color:var(--text2);text-align:center;letter-spacing:1px}
+
+@media(max-width:640px){
+  .nav-links,.nav-btn{display:none}
+  .ham{display:flex}
+}
+</style>
+</head>
+<body>
+
+<!-- LOADER -->
+<div id="loader">
+  <div class="lflame">🔥</div>
+  <div class="ltitle">SANGHAR</div>
+  <div class="lsub">Premium Restaurant</div>
+  <div class="lbar"><div class="lfill"></div></div>
+</div>
+
+<!-- TOAST -->
+<div class="toast" id="toast"></div>
+
+<!-- ORDER MODAL -->
+<div class="modal-ov" id="order-modal">
+  <div class="mbox">
+    <div class="mhead">
+      <h3>🛒 Place Your Order</h3>
+      <button class="mclose" onclick="closeOrder()">✕</button>
+    </div>
+    <div class="mbody">
+      <div class="item-info">
+        <div class="item-info-name" id="o-item-name">Item</div>
+        <div class="item-info-price" id="o-item-price">PKR 0</div>
+      </div>
+
+      <div class="fdiv" style="border-top:none;padding-top:0;margin-top:0">Your Details</div>
+
+      <div class="fg">
+        <label>Full Name</label>
+        <input type="text" id="o-fullname" class="minp" placeholder="Muhammad Ali">
+      </div>
+      <div class="fg">
+        <label>Email Address</label>
+        <input type="email" id="o-email" class="minp" placeholder="example@gmail.com">
+      </div>
+      <div class="fg">
+        <label>Contact Number</label>
+        <input type="tel" id="o-contact" class="minp" placeholder="03001234567">
+      </div>
+      <div class="fg">
+        <label>2nd Contact Number <span class="opt">(Optional)</span></label>
+        <input type="tel" id="o-contact2" class="minp" placeholder="03211234567">
+      </div>
+      <div class="fg">
+        <label>Full Delivery Address</label>
+        <textarea id="o-address" class="minp" rows="3" placeholder="House No, Street, Area, City..." style="resize:none"></textarea>
+      </div>
+
+      <div class="fdiv">Order Details</div>
+
+      <div class="fg">
+        <label>Item Name</label>
+        <input type="text" id="o-item-show" class="minp" readonly style="background:#f0f0f0;color:#888;cursor:not-allowed">
+      </div>
+      <div class="fg">
+        <label>Quantity</label>
+        <div class="qty-row">
+          <button type="button" class="qty-btn" onclick="chQty(-1)">−</button>
+          <input type="number" id="o-qty" class="minp qinp" value="1" min="1" max="99">
+          <button type="button" class="qty-btn" onclick="chQty(1)">+</button>
+        </div>
+      </div>
+    </div>
+    <div class="mfoot">
+      <button class="sbtn" id="o-submit" onclick="submitOrder()">✅ Place Order</button>
+    </div>
+  </div>
+</div>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo" onclick="goPage('home')">SANGHAR</div>
+  <div class="nav-links">
+    <a onclick="goPage('home')" id="nl-home" class="active">Home</a>
+    <a onclick="goPage('menu')" id="nl-menu">Menu</a>
+    <a onclick="goPage('home');later(function(){scrollSec('about')})">About Us</a>
+    <a onclick="goPage('home');later(function(){scrollSec('contact')})">Contact Us</a>
+    <a onclick="goPage('update-order')" id="nl-update-order">Order Tracker</a>
+    <a onclick="goPage('update-order-form')">Update Order</a>
+    <a onclick="goPage('cancel-order')">Cancel Order</a>
+  </div>
+  <button class="shop-icon-btn" onclick="goPage('update-order')" title="Track Orders">📋</button>
+  <button class="ham" id="ham-btn" onclick="toggleDrawer()">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<!-- SIDE DRAWER OVERLAY -->
+<div class="drawer-overlay" id="drawer-overlay" onclick="toggleDrawer()"></div>
+
+<!-- SIDE DRAWER -->
+<div class="drawer" id="drawer">
+  <div class="drawer-head">
+    <div class="drawer-logo">SANGHAR</div>
+    <button class="drawer-close" onclick="toggleDrawer()">✕</button>
+  </div>
+  <div class="drawer-links">
+    <a onclick="goPage('home');toggleDrawer()"><span class="dico">🏠</span> Home</a>
+    <a onclick="goPage('menu');toggleDrawer()"><span class="dico">🍽️</span> Menu</a>
+    <a onclick="toggleDrawer();goPage('home');later(function(){scrollSec('about')})"><span class="dico">👤</span> About Us</a>
+    <a onclick="toggleDrawer();goPage('home');later(function(){scrollSec('contact')})"><span class="dico">📞</span> Contact Us</a>
+    <a onclick="goPage('update-order');toggleDrawer()"><span class="dico">📋</span> Order Tracker</a>
+    <a onclick="goPage('update-order-form');toggleDrawer()"><span class="dico">✏️</span> Update Order</a>
+    <a onclick="goPage('cancel-order');toggleDrawer()"><span class="dico">❌</span> Cancel Order</a>
+  </div>
+  <div class="drawer-footer">
+    📞 0300-1234567 · Open 12PM–1AM
+    <div style="margin-top:10px;padding-top:10px;border-top:1px solid rgba(255,184,0,0.2);font-size:10px;color:var(--text2);letter-spacing:1px">Powered by <span style="color:var(--orange);font-weight:700;letter-spacing:2px">INTELLI AGENT DEV</span></div>
+  </div>
+</div>
+
+<!-- HOME PAGE -->
+<div class="page active" id="page-home">
+  <section class="hero">
+    <div class="hpat"></div>
+    <div class="htag">Est. 2026 · Karachi, Pakistan</div>
+    <h1 class="htitle">
+      <span class="l1">WELCOME TO</span>
+      <span class="l2">SANGHAR</span>
+      <span class="l3">PREMIUM RESTAURANT</span>
+    </h1>
+    <div class="hdiv"></div>
+    <p class="hdesc">Authentic flavors. Royal ambiance. An unforgettable dining experience crafted with passion and tradition.</p>
+    <div class="hcta">
+      <button class="btn-g" onclick="goPage('menu')">Explore Menu</button>
+    </div>
+    <div style="position:relative;margin-top:36px;z-index:1;animation:floatImg 3s ease-in-out infinite">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 300" width="min(280px,78vw)" style="display:block;margin:0 auto;filter:drop-shadow(0 16px 32px rgba(232,69,10,0.4))">
+        <!-- Plate shadow -->
+        <ellipse cx="150" cy="272" rx="110" ry="14" fill="rgba(0,0,0,0.15)"/>
+        <!-- Bottom bun -->
+        <ellipse cx="150" cy="230" rx="105" ry="28" fill="#c8730a"/>
+        <ellipse cx="150" cy="218" rx="105" ry="22" fill="#e8900f"/>
+        <!-- Lettuce -->
+        <ellipse cx="150" cy="206" rx="108" ry="14" fill="#4caf50"/>
+        <path d="M42 206 Q60 192 80 206 Q100 192 120 206 Q140 192 160 206 Q180 192 200 206 Q220 192 240 206 Q255 195 258 206" fill="#66bb6a" stroke="none"/>
+        <!-- Tomato -->
+        <ellipse cx="150" cy="196" rx="100" ry="12" fill="#e53935"/>
+        <!-- Cheese -->
+        <path d="M48 188 L252 188 L262 178 L38 178 Z" fill="#FFC107"/>
+        <path d="M38 178 L262 178 L255 172 L45 172 Z" fill="#FFD54F"/>
+        <!-- Patty -->
+        <ellipse cx="150" cy="172" rx="102" ry="20" fill="#5d3a1a"/>
+        <ellipse cx="150" cy="163" rx="102" ry="18" fill="#6d4c1e"/>
+        <!-- Grill marks -->
+        <path d="M80 158 Q100 155 120 158" stroke="#4a2f10" stroke-width="3" fill="none" stroke-linecap="round"/>
+        <path d="M140 155 Q165 152 185 155" stroke="#4a2f10" stroke-width="3" fill="none" stroke-linecap="round"/>
+        <!-- Onion ring -->
+        <ellipse cx="150" cy="148" rx="98" ry="11" fill="#fff3e0"/>
+        <ellipse cx="150" cy="145" rx="98" ry="10" fill="none" stroke="#f57f17" stroke-width="3"/>
+        <!-- Top bun bottom -->
+        <ellipse cx="150" cy="140" rx="100" ry="20" fill="#e8900f"/>
+        <!-- Top bun -->
+        <path d="M50 135 Q150 60 250 135" fill="#d4720a"/>
+        <path d="M52 132 Q150 58 248 132" fill="#e8900f"/>
+        <ellipse cx="150" cy="100" rx="98" ry="42" fill="#f0a020"/>
+        <!-- Sesame seeds -->
+        <ellipse cx="120" cy="82" rx="7" ry="4" fill="#fff8e1" transform="rotate(-20,120,82)"/>
+        <ellipse cx="155" cy="72" rx="7" ry="4" fill="#fff8e1" transform="rotate(10,155,72)"/>
+        <ellipse cx="185" cy="85" rx="7" ry="4" fill="#fff8e1" transform="rotate(25,185,85)"/>
+        <ellipse cx="140" cy="94" rx="6" ry="3.5" fill="#fff8e1" transform="rotate(-10,140,94)"/>
+        <ellipse cx="170" cy="76" rx="6" ry="3.5" fill="#fff8e1" transform="rotate(15,170,76)"/>
+        <!-- shine on bun -->
+        <ellipse cx="128" cy="85" rx="22" ry="10" fill="rgba(255,255,255,0.15)" transform="rotate(-15,128,85)"/>
+      </svg>
+    </div>
+    <div class="scroll-hint">
+      <span>Scroll</span>
+      <div class="sline"></div>
+    </div>
+  </section>
+
+  <section class="sec reveal" id="about" style="background:var(--bg2)">
+    <div class="sec-lbl">Our Story</div>
+    <h2 class="sec-title">A Legacy of Taste</h2>
+    <div class="yline"></div>
+    <p style="text-align:center;font-size:14px;line-height:1.95;color:var(--text2);max-width:700px;margin:0 auto">Sanghar Premium Restaurant brings you the finest Pakistani cuisine, prepared with authentic recipes passed down through generations. Every dish tells a story of culture, spice, and love.</p>
+    <div class="stats-grid">
+      <div class="stat"><div class="stat-n">15+</div><div class="stat-l">Dishes</div></div>
+      <div class="stat"><div class="stat-n">5K+</div><div class="stat-l">Guests</div></div>
+      <div class="stat"><div class="stat-n">100%</div><div class="stat-l">Fresh Daily</div></div>
+    </div>
+  </section>
+
+  <section class="sec reveal" style="background:#fff">
+    <div class="sec-lbl">Why Choose Us</div>
+    <h2 class="sec-title">The Sanghar Experience</h2>
+    <div class="yline"></div>
+    <div class="exp-grid">
+      <div class="exp-card"><div class="exp-ico">👨‍🍳</div><div class="exp-t">Master Chefs</div><p class="exp-d">20+ years of traditional cooking expertise</p></div>
+      <div class="exp-card"><div class="exp-ico">🌿</div><div class="exp-t">Fresh Daily</div><p class="exp-d">Farm-fresh produce sourced every morning</p></div>
+      <div class="exp-card"><div class="exp-ico">👑</div><div class="exp-t">Royal Ambiance</div><p class="exp-d">Mughal-inspired elegant decor</p></div>
+      <div class="exp-card"><div class="exp-ico">🚗</div><div class="exp-t">Free Parking</div><p class="exp-d">Spacious secure valet parking</p></div>
+    </div>
+  </section>
+
+  <!-- HOME MENU SECTION -->
+  <section class="sec reveal" id="home-menu" style="background:var(--bg)">
+    <div class="sec-lbl">What We Serve</div>
+    <h2 class="sec-title">Our Signature Menu</h2>
+    <div class="yline"></div>
+
+    <!-- Category filter -->
+    <div class="hm-cat-bar">
+      <button class="hm-cat active" onclick="hmFilter('all',this)">All</button>
+      <button class="hm-cat" onclick="hmFilter('karahi',this)">Karahi</button>
+      <button class="hm-cat" onclick="hmFilter('bbq',this)">BBQ</button>
+      <button class="hm-cat" onclick="hmFilter('rice',this)">Rice</button>
+      <button class="hm-cat" onclick="hmFilter('soup',this)">Soups</button>
+      <button class="hm-cat" onclick="hmFilter('bread',this)">Breads</button>
+      <button class="hm-cat" onclick="hmFilter('dessert',this)">Desserts</button>
+      <button class="hm-cat" onclick="hmFilter('drinks',this)">Drinks</button>
+    </div>
+
+    <div class="hm-grid" id="hm-grid"></div>
+  </section>
+
+  <!-- CONTACT -->
+  <section class="sec reveal" id="contact" style="background:var(--navy);text-align:center">
+    <div class="sec-lbl" style="color:var(--yellow)">Contact Us</div>
+    <h2 class="sec-title" style="color:#fff">Get In Touch</h2>
+    <div class="yline"></div>
+    <div class="contact-grid">
+      <div class="ccard"><div class="ccard-ico">📞</div><div class="ccard-t">Call Us</div><div class="ccard-d">0300-1234567<br>0321-9876543</div></div>
+      <div class="ccard"><div class="ccard-ico">🕐</div><div class="ccard-t">Hours</div><div class="ccard-d">Daily<br>12PM – 1AM</div></div>
+      <div class="ccard"><div class="ccard-ico">📍</div><div class="ccard-t">Location</div><div class="ccard-d">Main Boulevard<br>Karachi, Pakistan</div></div>
+      <div class="ccard"><div class="ccard-ico">✉️</div><div class="ccard-t">Email</div><div class="ccard-d">info@sanghar.pk</div></div>
+    </div>
+    <a href="tel:03001234567" style="display:inline-block;margin-top:26px" class="btn-g">📞 Call Now</a>
+  </section>
+
+  <footer>
+    <div class="ft-logo">SANGHAR</div>
+    <div class="ft-info">Premium Restaurant · Fine Dining<br>Main Boulevard, Karachi, Pakistan<br>📞 0300-1234567 · ✉️ info@sanghar.pk</div>
+    <div class="ft-copy">© 2026 SANGHAR PREMIUM RESTAURANT · ALL RIGHTS RESERVED</div>
+    <div style="margin-top:14px;padding-top:14px;border-top:1px solid rgba(255,255,255,0.08);font-size:11px;color:rgba(255,255,255,0.25);letter-spacing:1px">Powered by <span style="color:rgba(255,184,0,0.5);font-weight:600;letter-spacing:2px">INTELLI AGENT DEV</span></div>
+  </footer>
+</div>
+
+<!-- MENU PAGE -->
+<div class="page" id="page-menu">
+  <div class="menu-hero">
+    <h1>OUR MENU</h1>
+    <p>Crafted with the finest ingredients · Served with royal hospitality</p>
+  </div>
+  <div class="cat-bar">
+    <button class="cat-btn active" onclick="filterCat('all',this)">All Items</button>
+    <button class="cat-btn" onclick="filterCat('karahi',this)">Karahi & Handi</button>
+    <button class="cat-btn" onclick="filterCat('bbq',this)">BBQ & Grill</button>
+    <button class="cat-btn" onclick="filterCat('rice',this)">Rice & Biryani</button>
+    <button class="cat-btn" onclick="filterCat('soup',this)">Soups & Nihari</button>
+    <button class="cat-btn" onclick="filterCat('bread',this)">Breads</button>
+    <button class="cat-btn" onclick="filterCat('dessert',this)">Desserts</button>
+    <button class="cat-btn" onclick="filterCat('drinks',this)">Drinks</button>
+  </div>
+  <div class="menu-body" id="menu-body"></div>
+  <footer>
+    <div class="ft-logo">SANGHAR</div>
+    <div class="ft-info">📞 0300-1234567 · Open Daily 12PM – 1AM<br>Main Boulevard, Karachi</div>
+    <div class="ft-copy">© 2026 SANGHAR PREMIUM RESTAURANT</div>
+  </footer>
+</div>
+
+<!-- ORDER TRACKER PAGE -->
+<div class="page" id="page-update-order">
+  <!-- Page Header -->
+  <div style="background:var(--yellow);padding:50px 24px 32px;text-align:center;border-bottom:4px solid var(--orange)">
+    <div style="font-size:40px;margin-bottom:10px">📋</div>
+    <h1 style="font-family:'Playfair Display',serif;font-size:clamp(26px,6vw,44px);color:var(--navy);font-weight:900;letter-spacing:2px">Order Tracker</h1>
+    <p style="font-size:13px;color:var(--navy2);margin-top:8px;letter-spacing:2px">Track & view your order details</p>
+  </div>
+
+  <div style="background:var(--bg);min-height:70vh;padding:36px 20px">
+    <div style="max-width:700px;margin:0 auto">
+
+      <!-- Search Bar -->
+      <div style="background:#fff;border-radius:12px;padding:24px;box-shadow:0 4px 20px rgba(0,0,0,0.08);border:2px solid var(--yellow);margin-bottom:28px">
+        <p style="font-size:11px;letter-spacing:3px;color:var(--orange);text-transform:uppercase;font-weight:700;margin-bottom:8px">Search Your Order</p>
+        <p style="font-size:13px;color:var(--text2);margin-bottom:16px;line-height:1.7">Enter your Order ID to fetch your order details from our system.</p>
+        <div style="display:flex;gap:10px">
+          <input type="text" id="search-order-id" placeholder="Enter Order ID e.g. ORD-12345"
+            style="flex:1;background:#f8f8f8;border:1.5px solid #e8e8e8;color:var(--navy);padding:12px 14px;font-size:14px;font-family:'Inter',sans-serif;outline:none;border-radius:6px;transition:border 0.2s"
+            onfocus="this.style.borderColor='var(--orange)'" onblur="this.style.borderColor='#e8e8e8'"
+            onkeydown="if(event.key==='Enter')searchOrder()">
+          <button onclick="searchOrder()" style="background:var(--orange);color:#fff;border:none;padding:12px 18px;font-size:13px;font-weight:700;border-radius:6px;cursor:pointer;white-space:nowrap;font-family:'Inter',sans-serif;transition:background 0.2s" onmouseover="this.style.background='#c93a08'" onmouseout="this.style.background='var(--orange)'">🔍 Search</button>
+        </div>
+        <div id="search-status" style="margin-top:12px;font-size:13px;display:none"></div>
+      </div>
+
+      <!-- Order Summary Card (hidden by default, shown after order OR after search) -->
+      <div id="order-summary-card" style="display:none">
+        <div style="background:#fff;border-radius:12px;overflow:hidden;box-shadow:0 4px 20px rgba(0,0,0,0.08);border:2px solid var(--yellow)">
+          <!-- Card Header -->
+          <div style="background:var(--orange);padding:18px 22px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px">
+            <div>
+              <div style="font-size:11px;letter-spacing:3px;color:rgba(255,255,255,0.75);text-transform:uppercase;font-weight:600">Order Confirmed</div>
+              <div style="font-family:'Playfair Display',serif;font-size:20px;color:#fff;font-weight:900;margin-top:2px" id="s-order-id">ORD-00000</div>
+            </div>
+            <div class="status-badge" style="background:rgba(255,255,255,0.2);border-radius:20px;padding:6px 14px;font-size:12px;color:#fff;font-weight:600">✅ Received</div>
+          </div>
+
+          <!-- Order Details -->
+          <div style="padding:22px">
+            <div style="font-size:11px;letter-spacing:3px;color:var(--orange);text-transform:uppercase;font-weight:700;margin-bottom:16px">Customer Details</div>
+
+            <div id="s-rows-customer"></div>
+
+            <div style="height:1px;background:#f0f0f0;margin:18px 0"></div>
+            <div style="font-size:11px;letter-spacing:3px;color:var(--orange);text-transform:uppercase;font-weight:700;margin-bottom:16px">Order Details</div>
+
+            <div id="s-rows-order"></div>
+
+            <!-- Total Bill -->
+            <div style="background:var(--bg);border-radius:8px;padding:16px 18px;margin-top:18px;display:flex;justify-content:space-between;align-items:center;border:2px solid var(--yellow)">
+              <span style="font-family:'Playfair Display',serif;font-size:16px;color:var(--navy);font-weight:700">Total Bill</span>
+              <span style="font-family:'Playfair Display',serif;font-size:22px;color:var(--orange);font-weight:900" id="s-total">PKR 0</span>
+            </div>
+
+            <!-- Date -->
+            <div style="text-align:center;margin-top:16px;font-size:12px;color:var(--text2);letter-spacing:1px" id="s-date"></div>
+
+            <!-- Action Buttons -->
+            <div style="display:flex;gap:10px;margin-top:20px;flex-wrap:wrap">
+              <button onclick="goPage('update-order-form')" style="flex:1;background:var(--navy);border:none;color:var(--yellow);padding:13px;font-size:12px;font-weight:700;border-radius:6px;cursor:pointer;font-family:'Inter',sans-serif;letter-spacing:1px;text-transform:uppercase">✏️ Update Order</button>
+              <button onclick="goPage('cancel-order')" style="flex:1;background:transparent;border:2px solid var(--orange);color:var(--orange);padding:13px;font-size:12px;font-weight:700;border-radius:6px;cursor:pointer;font-family:'Inter',sans-serif;letter-spacing:1px;text-transform:uppercase">❌ Cancel Order</button>
+            </div>
+            <button onclick="goPage('menu')" style="width:100%;margin-top:10px;background:var(--orange);border:none;color:#fff;padding:13px;font-size:12px;font-weight:700;border-radius:6px;cursor:pointer;font-family:'Inter',sans-serif;letter-spacing:1px;text-transform:uppercase">🍽️ Place New Order</button>
+          </div>
+        </div>
+
+        <!-- Back -->
+        <div style="text-align:center;margin-top:20px">
+          <button onclick="goPage('home')" style="background:none;border:none;color:var(--text2);font-size:13px;cursor:pointer;font-family:'Inter',sans-serif;text-decoration:underline">← Back to Home</button>
+        </div>
+      </div>
+
+      <!-- Empty state -->
+      <div id="order-empty-state" style="text-align:center;padding:40px 20px">
+        <div style="font-size:48px;margin-bottom:12px">🧾</div>
+        <p style="font-family:'Playfair Display',serif;font-size:18px;color:var(--navy);margin-bottom:8px">No Order Yet</p>
+        <p style="font-size:13px;color:var(--text2);line-height:1.8;max-width:300px;margin:0 auto">Place an order from our menu or enter your Order ID above to track an existing order.</p>
+        <button onclick="goPage('menu')" class="btn-g" style="margin-top:22px">🍽️ Browse Menu</button>
+      </div>
+
+    </div>
+  </div>
+
+  <footer>
+    <div class="ft-logo">SANGHAR</div>
+    <div class="ft-copy">© 2026 SANGHAR PREMIUM RESTAURANT</div>
+  </footer>
+</div>
+
+<!-- UPDATE ORDER FORM PAGE -->
+<div class="page" id="page-update-order-form">
+  <div style="background:var(--yellow);padding:50px 24px 32px;text-align:center;border-bottom:4px solid var(--orange)">
+    <div style="font-size:40px;margin-bottom:10px">✏️</div>
+    <h1 style="font-family:'Playfair Display',serif;font-size:clamp(24px,6vw,40px);color:var(--navy);font-weight:900">Update Order</h1>
+    <p style="font-size:13px;color:var(--navy2);margin-top:8px;letter-spacing:2px">Search & update your order details</p>
+  </div>
+
+  <div style="background:var(--bg);min-height:70vh;padding:32px 20px">
+    <div style="max-width:700px;margin:0 auto">
+
+      <!-- Read Only Summary after update -->
+      <div id="uo-readonly-summary" style="display:none"></div>
+
+      <!-- Search Bar -->
+      <div style="background:#fff;border-radius:12px;padding:22px;box-shadow:0 4px 20px rgba(0,0,0,0.08);border:2px solid var(--yellow);margin-bottom:24px">
+        <p style="font-size:11px;letter-spacing:3px;color:var(--orange);text-transform:uppercase;font-weight:700;margin-bottom:6px">Find Your Order</p>
+        <p style="font-size:13px;color:var(--text2);margin-bottom:14px">Enter Order ID to load your order details.</p>
+        <div style="display:flex;gap:10px">
+          <input type="text" id="uo-search-id" placeholder="Enter Order ID e.g. SMR-123456"
+            style="flex:1;background:#f8f8f8;border:1.5px solid #e8e8e8;color:var(--navy);padding:12px 14px;font-size:14px;font-family:'Inter',sans-serif;outline:none;border-radius:6px"
+            onfocus="this.style.borderColor='var(--orange)'" onblur="this.style.borderColor='#e8e8e8'"
+            onkeydown="if(event.key==='Enter')searchUpdateOrder()">
+          <button onclick="searchUpdateOrder()" style="background:var(--orange);color:#fff;border:none;padding:12px 16px;font-size:13px;font-weight:700;border-radius:6px;cursor:pointer;white-space:nowrap;font-family:'Inter',sans-serif">🔍 Find</button>
+        </div>
+        <div id="uo-search-status" style="margin-top:10px;font-size:13px;display:none"></div>
+      </div>
+
+      <!-- Editable Order Form -->
+      <div id="uo-form-section" style="display:none">
+
+        <!-- Urdu Roman Description -->
+        <div style="background:linear-gradient(135deg,var(--navy),#2a2a4e);border-radius:12px;padding:18px 20px;margin-bottom:18px;border-left:4px solid var(--yellow)">
+          <p style="font-size:13px;color:var(--yellow);font-weight:700;margin-bottom:6px;letter-spacing:1px">📝 Order Update Karein</p>
+          <p style="font-size:13px;color:rgba(255,255,255,0.8);line-height:1.9">
+            Apni order ki details neeche dikh rahi hain. <span style="color:var(--yellow);font-weight:600">Sirf woh column update karein jo aap badalna chahte hain</span> — baaki details same rahein gi. Item badalni ho to <span style="color:var(--yellow);font-weight:600">"Item Badlein"</span> button dabayein, menu se naya item select karein, wapas yahan aa jayein gi. Sab theek ho jaye to <span style="color:var(--yellow);font-weight:600">"Update Order"</span> dabayein.
+          </p>
+        </div>
+
+        <div style="background:#fff;border-radius:12px;overflow:hidden;box-shadow:0 4px 20px rgba(0,0,0,0.08);border:2px solid var(--yellow)">
+          <!-- Header -->
+          <div style="background:var(--orange);padding:16px 22px;display:flex;justify-content:space-between;align-items:center">
+            <div>
+              <div style="font-size:10px;letter-spacing:3px;color:rgba(255,255,255,0.75);text-transform:uppercase;font-weight:600">Editing Order</div>
+              <div style="font-family:'Playfair Display',serif;font-size:20px;color:#fff;font-weight:900" id="uo-order-id-show">SMR-000000</div>
+            </div>
+            <div style="background:rgba(255,255,255,0.2);border-radius:20px;padding:5px 14px;font-size:11px;color:#fff;font-weight:600">✏️ Edit Mode</div>
+          </div>
+
+          <div style="padding:22px">
+            <div style="font-size:10px;letter-spacing:4px;color:var(--orange);text-transform:uppercase;font-weight:700;margin-bottom:14px">Customer Details</div>
+
+            <div style="margin-bottom:12px">
+              <label style="display:block;font-size:11px;font-weight:700;color:var(--navy);letter-spacing:1px;text-transform:uppercase;margin-bottom:5px">Full Name</label>
+              <input type="text" id="uo-fullname" class="minp" placeholder="Full Name">
+            </div>
+            <div style="margin-bottom:12px">
+              <label style="display:block;font-size:11px;font-weight:700;color:var(--navy);letter-spacing:1px;text-transform:uppercase;margin-bottom:5px">Email Address</label>
+              <input type="email" id="uo-email" class="minp" placeholder="Email">
+            </div>
+            <div style="margin-bottom:12px">
+              <label style="display:block;font-size:11px;font-weight:700;color:var(--navy);letter-spacing:1px;text-transform:uppercase;margin-bottom:5px">Contact Number</label>
+              <input type="tel" id="uo-contact" class="minp" placeholder="Contact Number">
+            </div>
+            <div style="margin-bottom:12px">
+              <label style="display:block;font-size:11px;font-weight:700;color:var(--navy);letter-spacing:1px;text-transform:uppercase;margin-bottom:5px">2nd Contact <span style="font-weight:400;font-size:11px;color:#999">(Optional)</span></label>
+              <input type="tel" id="uo-contact2" class="minp" placeholder="2nd Contact">
+            </div>
+            <div style="margin-bottom:12px">
+              <label style="display:block;font-size:11px;font-weight:700;color:var(--navy);letter-spacing:1px;text-transform:uppercase;margin-bottom:5px">Full Address</label>
+              <textarea id="uo-address" class="minp" rows="2" placeholder="Full Delivery Address" style="resize:none"></textarea>
+            </div>
+
+            <div style="height:1px;background:#f0f0f0;margin:16px 0"></div>
+            <div style="font-size:10px;letter-spacing:4px;color:var(--orange);text-transform:uppercase;font-weight:700;margin-bottom:14px">Order Details</div>
+
+            <div style="margin-bottom:12px">
+              <label style="display:block;font-size:11px;font-weight:700;color:var(--navy);letter-spacing:1px;text-transform:uppercase;margin-bottom:5px">Item Name</label>
+              <div style="display:flex;gap:8px;align-items:center">
+                <input type="text" id="uo-item" class="minp" placeholder="Item Name" readonly style="flex:1;background:#f5f5f5;cursor:not-allowed">
+                <button onclick="uoSelectItem()" style="background:var(--navy);color:var(--yellow);border:none;padding:12px 14px;font-size:12px;font-weight:700;border-radius:6px;cursor:pointer;white-space:nowrap;font-family:'Inter',sans-serif">🍽️ Badlein</button>
+              </div>
+            </div>
+            <div style="margin-bottom:12px">
+              <label style="display:block;font-size:11px;font-weight:700;color:var(--navy);letter-spacing:1px;text-transform:uppercase;margin-bottom:5px">Quantity</label>
+              <div class="qty-row">
+                <button type="button" class="qty-btn" onclick="uoQty(-1)">−</button>
+                <input type="number" id="uo-qty" class="minp qinp" value="1" min="1">
+                <button type="button" class="qty-btn" onclick="uoQty(1)">+</button>
+              </div>
+            </div>
+
+            <button id="uo-submit-btn" onclick="submitUpdateOrder()" style="width:100%;background:var(--orange);border:none;color:#fff;padding:14px;font-size:14px;font-weight:700;border-radius:8px;cursor:pointer;font-family:'Inter',sans-serif;letter-spacing:1px;text-transform:uppercase;margin-top:8px">✅ Update Order</button>
+            <div id="uo-submit-status" style="margin-top:10px;font-size:13px;text-align:center;display:none"></div>
+          </div>
+        </div>
+
+        <div style="text-align:center;margin-top:16px">
+          <button onclick="goPage('update-order')" style="background:none;border:none;color:var(--text2);font-size:13px;cursor:pointer;font-family:'Inter',sans-serif;text-decoration:underline">← Back to Order Tracker</button>
+        </div>
+      </div>
+
+      <!-- Empty state -->
+      <div id="uo-empty-state" style="text-align:center;padding:30px 20px">
+        <div style="font-size:44px;margin-bottom:12px">✏️</div>
+        <p style="font-family:'Playfair Display',serif;font-size:17px;color:var(--navy);margin-bottom:8px">Find Your Order</p>
+        <p style="font-size:13px;color:var(--text2);line-height:1.8;max-width:280px;margin:0 auto">Enter your Order ID above to load and update your order details.</p>
+      </div>
+
+    </div>
+  </div>
+
+  <footer>
+    <div class="ft-logo">SANGHAR</div>
+    <div class="ft-copy">© 2026 SANGHAR PREMIUM RESTAURANT</div>
+  </footer>
+</div>
+
+<!-- CANCEL ORDER PAGE -->
+<div class="page" id="page-cancel-order">
+  <div style="background:var(--yellow);padding:50px 24px 32px;text-align:center;border-bottom:4px solid var(--orange)">
+    <div style="font-size:40px;margin-bottom:10px">❌</div>
+    <h1 style="font-family:'Playfair Display',serif;font-size:clamp(24px,6vw,40px);color:var(--navy);font-weight:900">Cancel Order</h1>
+    <p style="font-size:13px;color:var(--navy2);margin-top:8px;letter-spacing:2px">Search & cancel your order</p>
+  </div>
+
+  <div style="background:var(--bg);min-height:70vh;padding:32px 20px">
+    <div style="max-width:700px;margin:0 auto">
+
+      <!-- Search Bar -->
+      <div style="background:#fff;border-radius:12px;padding:22px;box-shadow:0 4px 20px rgba(0,0,0,0.08);border:2px solid var(--yellow);margin-bottom:24px">
+        <p style="font-size:11px;letter-spacing:3px;color:var(--orange);text-transform:uppercase;font-weight:700;margin-bottom:6px">Find Your Order</p>
+        <p style="font-size:13px;color:var(--text2);margin-bottom:14px">Cancel karne ke liye apna Order ID likhein.</p>
+        <div style="display:flex;gap:10px">
+          <input type="text" id="co-search-id" placeholder="Enter Order ID e.g. SMR-123456"
+            style="flex:1;background:#f8f8f8;border:1.5px solid #e8e8e8;color:var(--navy);padding:12px 14px;font-size:14px;font-family:'Inter',sans-serif;outline:none;border-radius:6px"
+            onfocus="this.style.borderColor='var(--orange)'" onblur="this.style.borderColor='#e8e8e8'"
+            onkeydown="if(event.key==='Enter')searchCancelOrder()">
+          <button onclick="searchCancelOrder()" style="background:var(--orange);color:#fff;border:none;padding:12px 16px;font-size:13px;font-weight:700;border-radius:6px;cursor:pointer;white-space:nowrap;font-family:'Inter',sans-serif">🔍 Find</button>
+        </div>
+        <div id="co-search-status" style="margin-top:10px;font-size:13px;display:none"></div>
+      </div>
+
+      <!-- Read-only Order Summary -->
+      <div id="co-summary-section" style="display:none">
+
+        <!-- Warning Box -->
+        <div style="background:#fff3cd;border:2px solid #ffc107;border-radius:10px;padding:16px 18px;margin-bottom:18px;display:flex;gap:12px;align-items:flex-start">
+          <span style="font-size:22px;flex-shrink:0">⚠️</span>
+          <p style="font-size:13px;color:#856404;line-height:1.8;font-weight:500">
+            <strong>Dhyan dein!</strong> Neeche apni order ki details hain. Agar aap yeh order cancel karna chahte hain to <strong>"Confirm Cancel"</strong> button dabayein. Yeh action wapas nahi ho sakta.
+          </p>
+        </div>
+
+        <!-- Order Card - Read Only -->
+        <div style="background:#fff;border-radius:12px;overflow:hidden;box-shadow:0 4px 20px rgba(0,0,0,0.08);border:2px solid #e0e0e0">
+
+          <!-- Header -->
+          <div style="background:var(--navy);padding:16px 22px;display:flex;justify-content:space-between;align-items:center">
+            <div>
+              <div style="font-size:10px;letter-spacing:3px;color:rgba(255,255,255,0.6);text-transform:uppercase;font-weight:600">Order ID</div>
+              <div style="font-family:'Playfair Display',serif;font-size:20px;color:var(--yellow);font-weight:900" id="co-order-id">SMR-000000</div>
+            </div>
+            <div style="background:rgba(255,184,0,0.15);border:1px solid rgba(255,184,0,0.4);border-radius:20px;padding:5px 14px;font-size:11px;color:var(--yellow);font-weight:600" id="co-status-badge">⏳ Pending</div>
+          </div>
+
+          <div style="padding:22px">
+            <!-- Customer Details -->
+            <div style="font-size:10px;letter-spacing:4px;color:var(--orange);text-transform:uppercase;font-weight:700;margin-bottom:14px">Customer Details</div>
+            <div id="co-customer-rows"></div>
+
+            <div style="height:1px;background:#f0f0f0;margin:16px 0"></div>
+
+            <!-- Order Details -->
+            <div style="font-size:10px;letter-spacing:4px;color:var(--orange);text-transform:uppercase;font-weight:700;margin-bottom:14px">Order Details</div>
+            <div id="co-order-rows"></div>
+
+            <!-- Total -->
+            <div style="background:var(--bg);border-radius:8px;padding:14px 18px;margin-top:16px;display:flex;justify-content:space-between;align-items:center;border:2px solid var(--yellow)">
+              <span style="font-family:'Playfair Display',serif;font-size:15px;color:var(--navy);font-weight:700">Total Bill</span>
+              <span style="font-family:'Playfair Display',serif;font-size:20px;color:var(--orange);font-weight:900" id="co-total">PKR 0</span>
+            </div>
+
+            <div style="text-align:center;margin-top:12px;font-size:12px;color:var(--text2)" id="co-date"></div>
+
+            <!-- Confirm Cancel Button -->
+            <button id="co-confirm-btn" onclick="confirmCancelOrder()" style="width:100%;background:#c0392b;border:none;color:#fff;padding:15px;font-size:14px;font-weight:700;border-radius:8px;cursor:pointer;font-family:'Inter',sans-serif;letter-spacing:1px;text-transform:uppercase;margin-top:20px;transition:background 0.2s">❌ Confirm Cancel Order</button>
+            <div id="co-confirm-status" style="margin-top:10px;font-size:13px;text-align:center;display:none"></div>
+          </div>
+        </div>
+
+        <div style="text-align:center;margin-top:16px">
+          <button onclick="goPage('update-order')" style="background:none;border:none;color:var(--text2);font-size:13px;cursor:pointer;font-family:'Inter',sans-serif;text-decoration:underline">← Back to Order Tracker</button>
+        </div>
+      </div>
+
+      <!-- Empty state -->
+      <div id="co-empty-state" style="text-align:center;padding:30px 20px">
+        <div style="font-size:44px;margin-bottom:12px">❌</div>
+        <p style="font-family:'Playfair Display',serif;font-size:17px;color:var(--navy);margin-bottom:8px">Order Cancel Karein</p>
+        <p style="font-size:13px;color:var(--text2);line-height:1.8;max-width:280px;margin:0 auto">Apna Order ID upar likhein taake order cancel karne se pehle details confirm kar sakein.</p>
+      </div>
+
+    </div>
+  </div>
+
+  <footer>
+    <div class="ft-logo">SANGHAR</div>
+    <div class="ft-copy">© 2026 SANGHAR PREMIUM RESTAURANT</div>
+  </footer>
+</div>
+
+<!-- SHOP PAGE -->
+<div class="page" id="page-shop">
+  <div style="min-height:80vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:40px 24px;background:var(--bg)">
+    <div style="font-size:52px;margin-bottom:16px">🛍️</div>
+    <h1 style="font-family:'Playfair Display',serif;font-size:clamp(26px,6vw,42px);color:var(--navy);margin-bottom:12px">Shop</h1>
+    <div style="width:60px;height:3px;background:var(--yellow);margin:0 auto 20px"></div>
+    <p style="font-size:14px;color:var(--text2);max-width:360px;line-height:1.8">This page is coming soon. Our shop will be available here soon.</p>
+    <button class="btn-g" style="margin-top:28px" onclick="goPage('home')">← Back to Home</button>
+  </div>
+  <footer>
+    <div class="ft-logo">SANGHAR</div>
+    <div class="ft-copy">© 2026 SANGHAR PREMIUM RESTAURANT</div>
+  </footer>
+</div>
+
+<script>
+var WEBHOOK_URL = 'https://abghaffar3-n8n-free.hf.space/webhook/0ab14bac-2772-44b8-99b6-4c07dd410b0f';
+
+var menuData = {
+  karahi:[
+    {name:'Mutton Karahi',desc:'Slow-cooked tender mutton in rich tomato and spice base, finished with fresh ginger and coriander.',price:'1,800',unit:'per serving',emoji:'🍖',badge:'Chef Special',spice:3},
+    {name:'Chicken Karahi',desc:'Juicy chicken in signature karahi masala with tomatoes, green chilies and butter.',price:'1,100',unit:'per serving',emoji:'🍗',badge:'Best Seller',spice:2},
+    {name:'White Karahi',desc:'Creamy yogurt-based karahi with minimal spices. Mild, rich and aromatic.',price:'1,400',unit:'per serving',emoji:'🍲',badge:'',spice:1},
+    {name:'Namak Mandi Handi',desc:'Peshawar-style slow-cooked handi seasoned with rock salt and minimal spices.',price:'1,600',unit:'per serving',emoji:'🥘',badge:'New',spice:2}
+  ],
+  bbq:[
+    {name:'Seekh Kabab',desc:'Hand-minced beef with herbs roasted on skewers over live coals. Served with chutney and paratha.',price:'850',unit:'6 pieces',emoji:'🫓',badge:'Fan Fav',spice:3},
+    {name:'Chicken Tikka',desc:'Marinated overnight in secret spices, chargrilled on coal fire. With mint raita and naan.',price:'1,200',unit:'per platter',emoji:'🍗',badge:'Most Loved',spice:2},
+    {name:'Boti Kabab',desc:'Tender cubed meat marinated in papaya and spices, grilled to juicy perfection.',price:'950',unit:'per portion',emoji:'🥩',badge:'',spice:2},
+    {name:'Mix BBQ Platter',desc:'Seekh kabab, chicken tikka, boti and reshmi kabab. Perfect for sharing.',price:'2,400',unit:'serves 3-4',emoji:'🍽️',badge:'Chef Special',spice:2}
+  ],
+  rice:[
+    {name:'Dum Biryani',desc:'Fragrant basmati layered with succulent beef, slow-cooked sealed for royal aroma.',price:'950',unit:'per portion',emoji:'🍛',badge:'Royal Pick',spice:4},
+    {name:'Yakhni Pulao',desc:'Whole spice rice cooked with tender meat in rich bone broth. Fragrant and simple.',price:'750',unit:'per portion',emoji:'🍚',badge:'',spice:1},
+    {name:'Chicken Biryani',desc:'Aromatic basmati with saffron chicken, fried onions and whole spices.',price:'800',unit:'per portion',emoji:'🍛',badge:'',spice:3}
+  ],
+  soup:[
+    {name:'Paya Soup',desc:'Traditional trotters slow-cooked 8 hours in aromatic spices. A heritage broth.',price:'700',unit:'per bowl',emoji:'🥣',badge:'Heritage',spice:2},
+    {name:'Nihari',desc:'Beef shank stew simmered overnight with whole spices. Rich and deeply aromatic.',price:'850',unit:'per bowl',emoji:'🍲',badge:'',spice:3},
+    {name:'Haleem',desc:'Slow-cooked meat and lentils blend. Garnished with ginger, lemon and fried onions.',price:'650',unit:'per bowl',emoji:'🥘',badge:'',spice:2}
+  ],
+  bread:[
+    {name:'Tandoori Naan',desc:'Soft leavened bread baked fresh in a clay tandoor. Perfectly charred.',price:'60',unit:'per piece',emoji:'🫓',badge:'',spice:0},
+    {name:'Roghni Naan',desc:'Milk-basted naan with sesame and nigella seeds. Soft and slightly sweet.',price:'90',unit:'per piece',emoji:'🫓',badge:'',spice:0},
+    {name:'Paratha',desc:'Layered whole wheat flatbread cooked with ghee. Crispy and flaky.',price:'80',unit:'per piece',emoji:'🥙',badge:'',spice:0}
+  ],
+  dessert:[
+    {name:'Kheer',desc:'Creamy rice pudding with cardamom and saffron, garnished with pistachios.',price:'350',unit:'per serving',emoji:'🍮',badge:'',sweet:4},
+    {name:'Zarda',desc:'Sweet saffron rice with dry fruits and coconut. A Mughal celebratory dessert.',price:'300',unit:'per serving',emoji:'🍛',badge:'',sweet:3},
+    {name:'Gulab Jamun',desc:'Soft milk dumplings in rose-cardamom syrup. Served warm with pistachios.',price:'280',unit:'6 pieces',emoji:'🍡',badge:'',sweet:5},
+    {name:'Kheer & Zarda Set',desc:'Both desserts together — a complete royal ending to your meal.',price:'550',unit:'combo',emoji:'🍮',badge:'Best Value',sweet:4}
+  ],
+  drinks:[
+    {name:'Kashmiri Chai',desc:'Pink tea with green tea leaves, milk and spices. Topped with pistachios.',price:'250',unit:'per cup',emoji:'🍵',badge:'Must Try',spice:0},
+    {name:'Lassi',desc:'Thick yogurt drink — sweet, salty or mango. Chilled and refreshing.',price:'180',unit:'per glass',emoji:'🥛',badge:'',spice:0},
+    {name:'Fresh Lime Soda',desc:'Freshly squeezed lime with chilled soda and mint. Light and energizing.',price:'150',unit:'per glass',emoji:'🍋',badge:'',spice:0},
+    {name:'Rooh Afza',desc:'Classic Pakistani rose syrup drink with milk and basil seeds.',price:'160',unit:'per glass',emoji:'🌹',badge:'',spice:0}
+  ]
+};
+
+var catLabels={karahi:'Karahi & Handi',bbq:'BBQ & Grill',rice:'Rice & Biryani',soup:'Soups & Nihari',bread:'Breads',dessert:'Desserts',drinks:'Drinks'};
+var catSubs={karahi:'Slow-cooked in traditional iron woks',bbq:'Charcoal grilled to smoky perfection',rice:'Fragrant basmati & slow-cooked rice',soup:'Rich broths & hearty stews',bread:'Fresh from the clay tandoor',dessert:'Sweet finales to your meal',drinks:'Refreshing beverages & signature chai'};
+
+function sid(id){return document.getElementById(id)}
+function later(fn){setTimeout(fn,150)}
+function scrollSec(id){var el=sid(id);if(el)el.scrollIntoView({behavior:'smooth'})}
+
+// HOME MENU RENDER
+function renderHomeMenu(filter){
+  var grid=sid('hm-grid');
+  if(!grid)return;
+  grid.innerHTML='';
+  var cats=filter==='all'?Object.keys(menuData):[filter];
+  var delay=0;
+  cats.forEach(function(cat){
+    if(!menuData[cat])return;
+    menuData[cat].forEach(function(d){
+      var card=document.createElement('div');
+      card.className='hm-card';
+      card.style.animationDelay=delay+'ms';
+      var badge=d.badge?'<div class="hm-badge'+(d.badge==='New'?' nb':'')+'">' +d.badge+'</div><br>':'';
+      var safeName=d.name.replace(/'/g,"\\'");
+      card.innerHTML=badge
+        +'<span class="hm-emoji">'+d.emoji+'</span>'
+        +'<div class="hm-name">'+d.name+'</div>'
+        +'<div class="hm-price">PKR '+d.price+'</div>'
+        +'<button class="hm-buy" onclick="openOrder(\''+safeName+'\',\''+d.price+'\')">🛒 Buy</button>';
+      grid.appendChild(card);
+      delay+=40;
+    });
+  });
+}
+
+function hmFilter(cat,btn){
+  document.querySelectorAll('.hm-cat').forEach(function(b){b.classList.remove('active')});
+  btn.classList.add('active');
+  renderHomeMenu(cat);
+}
+
+
+function renderMenu(filter){
+  var body=sid('menu-body');
+  body.innerHTML='';
+  var cats=filter==='all'?Object.keys(menuData):[filter];
+  cats.forEach(function(cat){
+    if(!menuData[cat])return;
+    var sec=document.createElement('div');
+    sec.className='cat-section';
+    var dishes=menuData[cat].map(function(d){
+      var spiceHtml='';
+      if(d.spice>0){
+        spiceHtml='<div class="spice-row">';
+        for(var i=0;i<5;i++) spiceHtml+='<div class="sp'+(i<d.spice?' h':'')+'"></div>';
+        spiceHtml+='</div>';
+      } else if(d.sweet){
+        spiceHtml='<div class="spice-row">';
+        for(var i=0;i<5;i++) spiceHtml+='<div class="sp'+(i<d.sweet?' s':'')+'"></div>';
+        spiceHtml+='</div>';
+      }
+      var badge=d.badge?'<div class="dish-badge'+(d.badge==='New'?' new-b':'')+'">' +d.badge+'</div>':'';
+      var safeName=d.name.replace(/'/g,"\\'");
+      return '<div class="dish-card"><div class="dish-img">'+d.emoji+badge+'</div><div class="dish-info"><div class="dish-name">'+d.name+'</div>'+spiceHtml+'<p class="dish-desc">'+d.desc+'</p><div class="dish-foot"><div class="dish-price">PKR '+d.price+'<small>'+d.unit+'</small></div><button class="buy-btn" onclick="openOrder(\''+safeName+'\',\''+d.price+'\')">🛒 Buy</button></div></div></div>';
+    }).join('');
+    sec.innerHTML='<h3 class="cat-heading">'+catLabels[cat]+'</h3><div class="cat-sub">'+catSubs[cat]+'</div><div class="dish-grid">'+dishes+'</div>';
+    body.appendChild(sec);
+  });
+}
+
+function filterCat(cat,btn){
+  document.querySelectorAll('.cat-btn').forEach(function(b){b.classList.remove('active')});
+  btn.classList.add('active');
+  renderMenu(cat);
+}
+
+function goPage(p){
+  document.querySelectorAll('.page').forEach(function(el){el.classList.remove('active')});
+  var pg = sid('page-'+p);
+  if(pg){
+    pg.classList.add('active');
+    pg.scrollTop=0;
+  }
+  document.querySelectorAll('.nav-links a').forEach(function(a){a.classList.remove('active')});
+  var nl=sid('nl-'+p);if(nl)nl.classList.add('active');
+  document.documentElement.scrollTop=0;
+  document.body.scrollTop=0;
+  if(p==='menu') renderMenu('all');
+  if(p==='home') setTimeout(function(){renderHomeMenu('all')},100);
+}
+
+function toggleDrawer(){
+  var drawer=sid('drawer');
+  var overlay=sid('drawer-overlay');
+  var ham=sid('ham-btn');
+  var isOpen=drawer.classList.contains('open');
+  if(isOpen){
+    drawer.classList.remove('open');
+    overlay.classList.remove('open');
+    ham.classList.remove('open');
+    document.body.style.overflow='';
+  } else {
+    drawer.classList.add('open');
+    overlay.classList.add('open');
+    ham.classList.add('open');
+    document.body.style.overflow='hidden';
+  }
+}
+
+function showError(msg){
+  // Professional toast error
+  var t=sid('toast');
+  t.textContent='⚠️ '+msg;
+  t.style.borderLeftColor='var(--orange)';
+  t.style.background='#fff3f0';
+  t.style.color='var(--orange)';
+  t.classList.add('show');
+  clearTimeout(window._tt);
+  window._tt=setTimeout(function(){
+    t.classList.remove('show');
+    t.style.background='';t.style.color='';t.style.borderLeftColor='';
+  },3000);
+}
+
+function showToast(msg){
+  var t=sid('toast');
+  t.textContent=msg;
+  t.style.background='var(--navy)';
+  t.style.color='#fff';
+  t.style.borderLeftColor='var(--yellow)';
+  t.classList.add('show');
+  clearTimeout(window._tt);
+  window._tt=setTimeout(function(){t.classList.remove('show')},2800);
+}
+
+// ORDER MODAL
+function openOrder(name, price){
+  // Agar update order se item select ho raha hai
+  if(uoSelectingItem){
+    sid('uo-item').value = name;
+    uoCurrentData.price = price;
+    uoSelectingItem = false;
+    goPage('update-order-form');
+    showToast('✅ ' + name + ' select ho gaya!');
+    return;
+  }
+  sid('o-item-name').textContent=name;
+  sid('o-item-price').textContent='PKR '+price;
+  sid('o-item-show').value=name;
+  sid('o-qty').value=1;
+  sid('o-fullname').value='';
+  sid('o-email').value='';
+  sid('o-contact').value='';
+  sid('o-contact2').value='';
+  sid('o-address').value='';
+  sid('o-submit').textContent='✅ Place Order';
+  sid('o-submit').disabled=false;
+  sid('order-modal').classList.add('open');
+  document.body.style.overflow='hidden';
+}
+
+function closeOrder(){
+  sid('order-modal').classList.remove('open');
+  document.body.style.overflow='';
+}
+
+// Close modal on overlay click
+sid('order-modal').addEventListener('click',function(e){
+  if(e.target===this) closeOrder();
+});
+
+function chQty(d){
+  var q=sid('o-qty');
+  var v=parseInt(q.value)||1;
+  q.value=Math.max(1,v+d);
+}
+
+async function submitOrder(){
+  var name=sid('o-fullname').value.trim();
+  var email=sid('o-email').value.trim();
+  var contact=sid('o-contact').value.trim();
+  var contact2=sid('o-contact2').value.trim();
+  var address=sid('o-address').value.trim();
+  var item=sid('o-item-show').value.trim();
+  var qty=sid('o-qty').value;
+
+  if(!name){showError('Full Name zaroor likhein');return}
+  if(!email||!email.includes('@')){showError('Valid Email Address likhein');return}
+  if(!contact||contact.length<10){showError('Contact Number zaroor likhein');return}
+  if(!address){showError('Full Address zaroor likhein');return}
+  if(!qty||qty<1){showError('Quantity likhein');return}
+
+  var data={
+    order_id: 'ORD-' + Date.now().toString().slice(-6),
+    full_name:name,
+    email:email,
+    contact_number:contact,
+    contact_number_2:contact2||'N/A',
+    full_address:address,
+    item_name:item,
+    quantity:qty,
+    price:sid('o-item-price').textContent,
+    order_time:new Date().toLocaleString('en-PK',{timeZone:'Asia/Karachi'}),
+    source:'Sanghar Premium Restaurant'
+  };
+
+  var btn=sid('o-submit');
+  btn.textContent='⏳ Placing Order...';
+  btn.disabled=true;
+
+  try{
+    var formData = new FormData();
+    formData.append('order_id', data.order_id);
+    formData.append('full_name', data.full_name);
+    formData.append('email', data.email);
+    formData.append('contact_number', data.contact_number);
+    formData.append('contact_number_2', data.contact_number_2);
+    formData.append('full_address', data.full_address);
+    formData.append('item_name', data.item_name);
+    formData.append('quantity', data.quantity);
+    formData.append('price', data.price);
+    formData.append('order_time', data.order_time);
+    formData.append('source', data.source);
+
+    var res = await fetch(WEBHOOK_URL, {
+      method: 'POST',
+      body: formData
+    });
+
+    var summaryData = data;
+    try{
+      var text = await res.text();
+      var parsed = JSON.parse(text);
+      if(parsed && parsed.order_id){
+        summaryData = parsed;
+      }
+    } catch(e){}
+
+    closeOrder();
+    showToast('✅ Order placed successfully!');
+    showOrderSummary(summaryData);
+
+  } catch(e){
+    closeOrder();
+    showToast('✅ Order placed!');
+    showOrderSummary(data);
+  }
+}
+
+var ORDER_LOOKUP_WEBHOOK = 'https://abghaffar3-n8n-free.hf.space/webhook/ef698178-5e4a-42ca-8aeb-9e1b936588bb';
+
+function makeRow(label, value){
+  return '<div style="display:flex;justify-content:space-between;align-items:flex-start;padding:9px 0;border-bottom:1px solid #f5f5f5;gap:12px">'
+    +'<span style="font-size:12px;color:var(--text2);font-weight:600;white-space:nowrap;min-width:110px">'+label+'</span>'
+    +'<span style="font-size:13px;color:var(--navy);font-weight:500;text-align:right">'+value+'</span>'
+    +'</div>';
+}
+
+function showOrderSummary(data){
+  var orderId = data.order_id || data['Order ID'] || data['order_id'] || ('SMR-' + Date.now().toString().slice(-6));
+  var status  = data.order_status || data['Order Status '] || data['order_status'] || 'Received';
+  var fname   = data.full_name    || data['Full Name ']    || '-';
+  var email   = data.email        || data['Email Address'] || '-';
+  var contact = data.contact_number || data['Contact Number '] || '-';
+  var contact2= data.contact_number_2 || data['2nd Contact No '] || 'N/A';
+  var address = data.full_address || data['Full Address '] || '-';
+  var item    = data.item_name    || data['Item Name ']    || '-';
+  var qty     = data.quantity     || data['Quantity']      || '-';
+  var price   = data.price        || data['Total Price ']  || '-';
+  var dated   = data.order_time   || data['Dated ']        || new Date().toLocaleString('en-PK',{timeZone:'Asia/Karachi'});
+
+  sid('s-order-id').textContent = orderId;
+  var statusEl = document.querySelector('.status-badge');
+  if(statusEl) statusEl.textContent = '✅ ' + status;
+
+  sid('s-rows-customer').innerHTML =
+    makeRow('Full Name', fname) +
+    makeRow('Email', email) +
+    makeRow('Contact', contact) +
+    makeRow('2nd Contact', contact2) +
+    makeRow('Address', address);
+
+  sid('s-rows-order').innerHTML =
+    makeRow('Item Name', item) +
+    makeRow('Quantity', qty);
+
+  sid('s-total').textContent = 'PKR ' + price.toString().replace(/[^0-9,]/g,'');
+  sid('s-date').textContent = '🕐 ' + dated;
+
+  sid('order-empty-state').style.display = 'none';
+  sid('order-summary-card').style.display = 'block';
+
+  goPage('update-order');
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+
+async function searchOrder(){
+  var orderId = sid('search-order-id').value.trim();
+  var statusEl = sid('search-status');
+
+  if(!orderId){
+    statusEl.style.display='block';
+    statusEl.style.color='var(--orange)';
+    statusEl.textContent='⚠️ Please enter your Order ID.';
+    return;
+  }
+
+  statusEl.style.display='block';
+  statusEl.style.color='var(--text2)';
+  statusEl.textContent='⏳ Searching your order...';
+
+  try{
+    var formData = new FormData();
+    formData.append('order_id', orderId);
+
+    var res = await fetch(ORDER_LOOKUP_WEBHOOK, {
+      method: 'POST',
+      body: formData
+    });
+
+    var text = await res.text().then(function(t){return t.trim()});
+
+    // Try JSON first
+    var data = null;
+    try{ data = JSON.parse(text); } catch(e){ data = null; }
+
+    if(data){
+      // JSON response
+      if(data.error || data.message){
+        statusEl.style.display='block';
+        statusEl.style.color='var(--orange)';
+        statusEl.textContent='❌ ' + (data.error || data.message);
+        return;
+      }
+      statusEl.style.display='none';
+      showOrderSummary(data);
+      return;
+    }
+
+    // Plain text response — parse karo
+    // Format: "Order id SMR-xxx Full name ... Email address ... Full address ... Contact Number ... 2nd contact number ... Item name ... Quantity ... Total bill ... Order status ... Date ..."
+    function extractVal(txt, key, nextKey){
+      var pattern = new RegExp(key + '\\s*([\\s\\S]*?)(?=' + nextKey + '|$)', 'i');
+      var m = txt.match(pattern);
+      return m ? m[1].trim() : '-';
+    }
+
+    var keys = [
+      'Order id', 'Full name', 'Email address', 'Full address',
+      'Contact Number', '2nd contact number', 'Item name',
+      'Quantity', 'Total bill', 'Order status', 'Date'
+    ];
+
+    var parsed = {};
+    for(var i=0;i<keys.length;i++){
+      var nextKey = keys[i+1] || '$';
+      parsed[keys[i]] = extractVal(text, keys[i], nextKey);
+    }
+
+    // Check agar valid order data mila
+    if(!parsed['Order id'] || parsed['Order id'] === '-'){
+      // Error message return hua
+      statusEl.style.display='block';
+      statusEl.style.color='var(--orange)';
+      statusEl.textContent='❌ ' + text;
+      return;
+    }
+
+    statusEl.style.display='none';
+    showOrderSummary({
+      order_id:        parsed['Order id'],
+      full_name:       parsed['Full name'],
+      email:           parsed['Email address'],
+      full_address:    parsed['Full address'],
+      contact_number:  parsed['Contact Number'],
+      contact_number_2:parsed['2nd contact number'],
+      item_name:       parsed['Item name'],
+      quantity:        parsed['Quantity'],
+      price:           parsed['Total bill'],
+      order_status:    parsed['Order status'],
+      order_time:      parsed['Date']
+    });
+
+  } catch(e){
+    statusEl.style.display='block';
+    statusEl.style.color='var(--orange)';
+    statusEl.textContent='❌ Could not connect. Please call: 0300-1234567';
+  }
+}
+
+
+
+// ===== UPDATE ORDER =====
+function roRow(label, value){
+  return '<div style="display:flex;justify-content:space-between;align-items:flex-start;padding:8px 0;border-bottom:1px solid #f5f5f5;gap:12px">'
+    +'<span style="font-size:12px;color:var(--text2);font-weight:600;min-width:110px">'+label+'</span>'
+    +'<span style="font-size:13px;color:var(--navy);font-weight:500;text-align:right">'+(value||'-')+'</span>'
+    +'</div>';
+}
+var UPDATE_ORDER_WEBHOOK = 'https://abghaffar3-n8n-free.hf.space/webhook/0171546b-7ff6-4135-adb2-61041e7f3afd';
+var uoCurrentData = {};
+var uoSelectingItem = false;
+
+function uoSelectItem(){
+  uoSelectingItem = true;
+  goPage('menu');
+  showToast('🍽️ Jo item chahiye uss ka Buy button dabayein');
+}
+
+function uoQty(d){
+  var q = document.getElementById('uo-qty');
+  if(!q) return;
+  var v = parseInt(q.value) || 1;
+  v = v + d;
+  if(v < 1) v = 1;
+  q.value = v;
+}
+
+function parseOrderText(text){
+  var fields = {
+    order_id:'', full_name:'', email:'', full_address:'',
+    contact_number:'', contact_number_2:'', item_name:'',
+    quantity:'', price:'', order_status:'', order_time:''
+  };
+
+  var patterns = [
+    {key:'order_id',        regex:/(?:Order\s*ID|Order\s*#|#)\s*[:\-]?\s*(SMR-[^\s\n\r]+)/i},
+    {key:'order_id',        regex:/Order\s*ID\s*[:\-]\s*([^\n\r]+)/i},
+    {key:'full_name',       regex:/Full\s*Name\s*[:\-]\s*([^\n\r]+)/i},
+    {key:'email',           regex:/Email\s*(?:Address)?\s*[:\-]\s*([^\n\r]+)/i},
+    {key:'full_address',    regex:/(?:Full\s*Address|Delivery\s*Address)\s*[:\-]\s*([^\n\r]+)/i},
+    {key:'contact_number',  regex:/(?:Contact\s*Number|Primary\s*Contact)\s*[:\-]\s*([^\n\r]+)/i},
+    {key:'contact_number_2',regex:/(?:2nd\s*Contact|Secondary\s*Contact)\s*(?:No|Number)?\s*[:\-]\s*([^\n\r]+)/i},
+    {key:'item_name',       regex:/Item\s*(?:Name)?\s*[:\-]\s*([^\n\r]+)/i},
+    {key:'quantity',        regex:/Quantity\s*[:\-]\s*([^\n\r]+)/i},
+    {key:'price',           regex:/Total\s*(?:Amount|Price)\s*[:\-]\s*(?:Rs\.?\s*)?([^\n\r]+)/i},
+    {key:'order_status',    regex:/(?:Order\s*)?Status\s*[:\-]\s*([^\n\r]+)/i},
+    {key:'order_time',      regex:/(?:Order\s*)?Date\s*[:\-]\s*([^\n\r]+)/i},
+  ];
+
+  patterns.forEach(function(p){
+    var m = text.match(p.regex);
+    if(m && !fields[p.key]) fields[p.key] = m[1].trim();
+  });
+
+  return fields;
+}
+
+function cleanVal(val){
+  // Remove leading colon or dash if any
+  return (val||'').replace(/^[\s:\-]+/,'').trim();
+}
+
+function loadUpdateForm(data){
+  uoCurrentData = data;
+  sid('uo-order-id-show').textContent = cleanVal(data.order_id)||'-';
+  sid('uo-fullname').value   = cleanVal(data.full_name)||'';
+  sid('uo-email').value      = cleanVal(data.email)||'';
+  sid('uo-contact').value    = cleanVal(data.contact_number)||'';
+  var c2 = cleanVal(data.contact_number_2);
+  sid('uo-contact2').value   = (c2==='N/A'||c2==='')?'':c2;
+  sid('uo-address').value    = cleanVal(data.full_address)||'';
+  sid('uo-item').value       = cleanVal(data.item_name)||'';
+  sid('uo-qty').value        = cleanVal(data.quantity)||1;
+  sid('uo-empty-state').style.display='none';
+  sid('uo-form-section').style.display='block';
+  sid('uo-submit-status').style.display='none';
+  var btn=sid('uo-submit-btn');
+  btn.textContent='✅ Update Order';btn.disabled=false;
+  btn.style.background='var(--orange)';
+}
+
+async function searchUpdateOrder(){
+  var orderId=sid('uo-search-id').value.trim();
+  var statusEl=sid('uo-search-status');
+  if(!orderId){
+    statusEl.style.display='block';statusEl.style.color='var(--orange)';
+    statusEl.textContent='⚠️ Order ID likhein.';return;
+  }
+  statusEl.style.display='block';statusEl.style.color='var(--text2)';
+  statusEl.textContent='⏳ Order dhoond raha hai...';
+  try{
+    var fd=new FormData();fd.append('order_id',orderId);
+    var res=await fetch(UPDATE_ORDER_WEBHOOK,{method:'POST',body:fd});
+    var text=(await res.text()).trim();
+    var data=null;
+    try{data=JSON.parse(text);}catch(e){data=null;}
+    if(data){
+      if(data.error||data.message){
+        statusEl.style.color='var(--orange)';
+        statusEl.textContent='❌ '+(data.error||data.message);return;
+      }
+      statusEl.style.display='none';loadUpdateForm(data);return;
+    }
+    var parsed=parseOrderText(text);
+    if(parsed.order_id){
+      statusEl.style.display='none';
+      loadUpdateForm(parsed);
+    } else {
+      statusEl.style.color='var(--orange)';
+      statusEl.textContent='❌ '+(text||'Order nahi mila. Order ID check karein.');
+    }
+  }catch(e){
+    statusEl.style.color='var(--orange)';
+    statusEl.textContent='❌ Connect nahi ho saka. Call: 0300-1234567';
+  }
+}
+
+async function submitUpdateOrder(){
+  var btn=sid('uo-submit-btn');
+  var statusEl=sid('uo-submit-status');
+
+  // Mandatory validation — sirf 2nd contact optional hai
+  if(!sid('uo-fullname').value.trim()){showError('Full Name zaroor likhein');return;}
+  if(!sid('uo-email').value.trim()||!sid('uo-email').value.includes('@')){showError('Valid Email likhein');return;}
+  if(!sid('uo-contact').value.trim()){showError('Contact Number zaroor likhein');return;}
+  if(!sid('uo-address').value.trim()){showError('Full Address zaroor likhein');return;}
+  if(!sid('uo-item').value.trim()){showError('Item select karein');return;}
+
+  var updatedData={
+    order_id:        cleanVal(uoCurrentData.order_id),
+    full_name:       sid('uo-fullname').value.trim(),
+    email:           sid('uo-email').value.trim(),
+    contact_number:  sid('uo-contact').value.trim(),
+    contact_number_2:sid('uo-contact2').value.trim()||'N/A',
+    full_address:    sid('uo-address').value.trim(),
+    item_name:       sid('uo-item').value.trim(),
+    quantity:        document.getElementById('uo-qty').value,
+    price:           cleanVal(uoCurrentData.price)||'',
+    order_status:    cleanVal(uoCurrentData.order_status)||'',
+    order_time:      cleanVal(uoCurrentData.order_time)||''
+  };
+
+  btn.textContent='⏳ Update ho raha hai...';btn.disabled=true;
+
+  var fd=new FormData();
+  Object.keys(updatedData).forEach(function(k){fd.append(k,updatedData[k]);});
+
+  try{
+    var res=await fetch(UPDATE_ORDER_WEBHOOK,{method:'POST',body:fd});
+    var text=(await res.text()).trim();
+
+    var respData=null;
+    try{respData=JSON.parse(text);}catch(e){respData=null;}
+
+    var summaryData=null;
+    if(respData&&!respData.error&&!respData.message){
+      summaryData=respData;
+    } else {
+      var parsed=parseOrderText(text);
+      // parsed se jo bhi mila merge karo updatedData ke saath
+      summaryData={
+        order_id:       parsed.order_id    || updatedData.order_id,
+        full_name:      parsed.full_name   || updatedData.full_name,
+        email:          parsed.email       || updatedData.email,
+        contact_number: parsed.contact_number || updatedData.contact_number,
+        contact_number_2:parsed.contact_number_2||updatedData.contact_number_2,
+        full_address:   parsed.full_address|| updatedData.full_address,
+        item_name:      parsed.item_name   || updatedData.item_name,
+        quantity:       parsed.quantity    || updatedData.quantity,
+        price:          parsed.price       || updatedData.price,
+        order_status:   parsed.order_status|| updatedData.order_status||'Updated',
+        order_time:     parsed.order_time  || updatedData.order_time
+      };
+    }
+
+    showToast('✅ Order successfully updated!');
+
+    // Form + button hide karo
+    sid('uo-form-section').style.display='none';
+    sid('uo-empty-state').style.display='none';
+    btn.style.display='none';
+    statusEl.style.display='none';
+
+    // Read-only summary dikhao
+    var readOnly=sid('uo-readonly-summary');
+    if(readOnly){
+      var d=summaryData;
+      readOnly.innerHTML=
+        '<div style="background:#fff;border-radius:12px;overflow:hidden;box-shadow:0 4px 20px rgba(0,0,0,0.08);border:2px solid var(--yellow);margin-bottom:20px">'
+        +'<div style="background:var(--orange);padding:16px 22px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px">'
+        +'<div><div style="font-size:10px;letter-spacing:3px;color:rgba(255,255,255,0.75);text-transform:uppercase;font-weight:600">Order Updated</div>'
+        +'<div style="font-family:\'Playfair Display\',serif;font-size:20px;color:#fff;font-weight:900">'+(cleanVal(d.order_id)||updatedData.order_id||'-')+'</div></div>'
+        +'<div style="background:rgba(255,255,255,0.2);border-radius:20px;padding:5px 14px;font-size:11px;color:#fff;font-weight:600">✅ Updated</div>'
+        +'</div>'
+        +'<div style="padding:22px">'
+        +'<div style="font-size:10px;letter-spacing:4px;color:var(--orange);text-transform:uppercase;font-weight:700;margin-bottom:14px">Customer Details</div>'
+        +roRow('Full Name',   cleanVal(d.full_name)||updatedData.full_name||'-')
+        +roRow('Email',       cleanVal(d.email)||updatedData.email||'-')
+        +roRow('Contact',     cleanVal(d.contact_number)||updatedData.contact_number||'-')
+        +roRow('2nd Contact', cleanVal(d.contact_number_2)||updatedData.contact_number_2||'N/A')
+        +roRow('Address',     cleanVal(d.full_address)||updatedData.full_address||'-')
+        +'<div style="height:1px;background:#f0f0f0;margin:16px 0"></div>'
+        +'<div style="font-size:10px;letter-spacing:4px;color:var(--orange);text-transform:uppercase;font-weight:700;margin-bottom:14px">Order Details</div>'
+        +roRow('Item Name',   cleanVal(d.item_name)||updatedData.item_name||'-')
+        +roRow('Quantity',    cleanVal(d.quantity)||updatedData.quantity||'-')
+        +'<div style="background:var(--bg);border-radius:8px;padding:14px 18px;margin-top:14px;display:flex;justify-content:space-between;align-items:center;border:2px solid var(--yellow)">'
+        +'<span style="font-family:\'Playfair Display\',serif;font-size:15px;color:var(--navy);font-weight:700">Total Bill</span>'
+        +'<span style="font-family:\'Playfair Display\',serif;font-size:20px;color:var(--orange);font-weight:900">PKR '+(cleanVal(d.price)||updatedData.price||'-').toString().replace(/[^0-9,]/g,'')+'</span>'
+        +'</div>'
+        +'<div style="text-align:center;margin-top:12px;font-size:12px;color:var(--text2)">🕐 '+(cleanVal(d.order_time)||updatedData.order_time||'-')+'</div>'
+        +'<button onclick="goPage(\'menu\')" style="width:100%;background:var(--orange);border:none;color:#fff;padding:13px;font-size:13px;font-weight:700;border-radius:8px;cursor:pointer;font-family:\'Inter\',sans-serif;letter-spacing:1px;text-transform:uppercase;margin-top:20px">🍽️ Place New Order</button>'
+        +'<div style="text-align:center;margin-top:12px"><button onclick="goPage(\'update-order\')" style="background:none;border:none;color:var(--text2);font-size:13px;cursor:pointer;font-family:\'Inter\',sans-serif;text-decoration:underline">← Back to Order Tracker</button></div>'
+        +'</div></div>';
+      readOnly.style.display='block';
+      readOnly.scrollIntoView({behavior:'smooth'});
+    }
+
+  }catch(e){
+    btn.textContent='✅ Update Order';btn.disabled=false;
+    statusEl.style.display='block';statusEl.style.color='var(--orange)';
+    statusEl.textContent='❌ Error. Call: 0300-1234567';
+  }
+}
+
+// ===== CANCEL ORDER =====
+var CANCEL_ORDER_WEBHOOK = 'https://abghaffar3-n8n-free.hf.space/webhook/d0c7e62c-f7a7-4034-868c-05a7bab1d67a';
+var coCurrentData = {};
+
+function coMakeRow(label, value){
+  return '<div style="display:flex;justify-content:space-between;align-items:flex-start;padding:8px 0;border-bottom:1px solid #f5f5f5;gap:12px">'
+    +'<span style="font-size:12px;color:var(--text2);font-weight:600;min-width:110px">'+label+'</span>'
+    +'<span style="font-size:13px;color:var(--navy);font-weight:500;text-align:right">'+value+'</span>'
+    +'</div>';
+}
+
+function loadCancelSummary(data){
+  coCurrentData = data;
+  var orderId = cleanVal(data.order_id)||'-';
+  var status  = cleanVal(data.order_status)||'Pending';
+
+  sid('co-order-id').textContent = orderId;
+  sid('co-status-badge').textContent = '⏳ ' + status;
+
+  sid('co-customer-rows').innerHTML =
+    coMakeRow('Full Name',    cleanVal(data.full_name)||'-') +
+    coMakeRow('Email',        cleanVal(data.email)||'-') +
+    coMakeRow('Contact',      cleanVal(data.contact_number)||'-') +
+    coMakeRow('2nd Contact',  cleanVal(data.contact_number_2)||'N/A') +
+    coMakeRow('Address',      cleanVal(data.full_address)||'-');
+
+  sid('co-order-rows').innerHTML =
+    coMakeRow('Item Name', cleanVal(data.item_name)||'-') +
+    coMakeRow('Quantity',  cleanVal(data.quantity)||'-');
+
+  sid('co-total').textContent = 'PKR ' + (cleanVal(data.price)||'0').replace(/[^0-9,]/g,'');
+  sid('co-date').textContent  = '🕐 ' + (cleanVal(data.order_time)||'-');
+
+  sid('co-empty-state').style.display   = 'none';
+  sid('co-summary-section').style.display = 'block';
+  sid('co-confirm-status').style.display  = 'none';
+  var btn = sid('co-confirm-btn');
+  btn.textContent = '❌ Confirm Cancel Order';
+  btn.disabled = false;
+  btn.style.background = '#c0392b';
+}
+
+async function searchCancelOrder(){
+  var orderId  = sid('co-search-id').value.trim();
+  var statusEl = sid('co-search-status');
+
+  if(!orderId){
+    statusEl.style.display='block'; statusEl.style.color='var(--orange)';
+    statusEl.textContent='⚠️ Order ID likhein.'; return;
+  }
+  statusEl.style.display='block'; statusEl.style.color='var(--text2)';
+  statusEl.textContent='⏳ Order dhoond raha hai...';
+
+  try{
+    var fd = new FormData(); fd.append('order_id', orderId);
+    var res  = await fetch(CANCEL_ORDER_WEBHOOK, {method:'POST', body:fd});
+    var text = (await res.text()).trim();
+
+    var data = null;
+    try{ data = JSON.parse(text); } catch(e){ data = null; }
+
+    if(data){
+      if(data.error || data.message){
+        statusEl.style.color='var(--orange)';
+        statusEl.textContent='❌ '+(data.error||data.message); return;
+      }
+      statusEl.style.display='none';
+      loadCancelSummary(data); return;
+    }
+
+    // Plain text parse
+    var parsed = parseOrderText(text);
+    if(parsed.order_id){
+      statusEl.style.display='none';
+      loadCancelSummary(parsed);
+    } else {
+      statusEl.style.color='var(--orange)';
+      statusEl.textContent='❌ '+(text||'Order nahi mila. Order ID check karein.');
+    }
+  } catch(e){
+    statusEl.style.color='var(--orange)';
+    statusEl.textContent='❌ Connect nahi ho saka. Call: 0300-1234567';
+  }
+}
+
+async function confirmCancelOrder(){
+  var btn      = sid('co-confirm-btn');
+  var statusEl = sid('co-confirm-status');
+
+  btn.textContent='⏳ Cancel ho raha hai...'; btn.disabled=true;
+
+  try{
+    var fd = new FormData();
+    fd.append('order_id', cleanVal(coCurrentData.order_id));
+    fd.append('action',   'Order Cancel');
+
+    var res  = await fetch(CANCEL_ORDER_WEBHOOK, {method:'POST', body:fd});
+
+    // Success
+    btn.style.background='#888'; btn.textContent='✅ Order Cancelled';
+    statusEl.style.display='block'; statusEl.style.color='green';
+    statusEl.textContent='✅ Aapki order cancel ho gayi. Jald hum aap se rabta karenge.';
+    showToast('✅ Order successfully cancelled!');
+
+  } catch(e){
+    btn.textContent='❌ Confirm Cancel Order'; btn.disabled=false;
+    btn.style.background='#c0392b';
+    statusEl.style.display='block'; statusEl.style.color='var(--orange)';
+    statusEl.textContent='❌ Error. Call karein: 0300-1234567';
+  }
+}
+
+(function(){
+  var ro = new IntersectionObserver(function(entries){
+    entries.forEach(function(e){if(e.isIntersecting)e.target.classList.add('vis')});
+  },{threshold:0.1});
+  document.querySelectorAll('.reveal').forEach(function(el){ro.observe(el)});
+})();
+
+setTimeout(function(){
+  var l=sid('loader');
+  l.style.transition='opacity 0.8s';l.style.opacity='0';
+  setTimeout(function(){l.style.display='none'},800);
+  renderHomeMenu('all');
+},2800);
+</script>
+</body>
+</html>
